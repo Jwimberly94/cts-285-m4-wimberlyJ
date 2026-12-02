@@ -26,6 +26,22 @@ python check.py 1         # after you push Segment 1
 python check.py 2         # after you push Segment 2
 ```
 
+## Module 5: Flask practice slice
+
+Install the requirements and run `python web.py`. The Flask app binds to
+`0.0.0.0:5000`, so Codespaces can forward port 5000. The `/` page starts a
+practice session; submitting an answer posts to `/answer`.
+
+The migrated acceptance criterion is: after a wrong first answer, the learner
+gets one retry; a second wrong answer reveals the answer; no third answer is
+recorded. `tests/test_web.py` exercises that complete request path, while the
+existing tests in `tests/test_logic.py` verify the underlying rule.
+
+Flask handles requests and renders the page, `dataman/logic.py` retains the
+practice rule, and `dataman/store.py` stores attempts in the JSON file. The
+browser cookie holds only a session identifier. Set `FLASK_SECRET_KEY` to a
+private value before using the app beyond local development.
+
 Push after each segment:
 
 ```sh

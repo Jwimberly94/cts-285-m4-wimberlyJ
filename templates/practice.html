@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Practice</title>
+  </head>
+  <body>
+    <main>
+      <h1>Practice</h1>
+      {% if message %}<p role="status">{{ message }}</p>{% endif %}
+      {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+
+      {% if not finished %}
+      <p>Try {{ next_try }}: {{ problem.prompt }}</p>
+      <form action="{{ url_for('submit_answer') }}" method="post">
+        <label for="answer">Your answer</label>
+        <input id="answer" name="answer" type="number" required>
+        <button type="submit">Check answer</button>
+      </form>
+      {% else %}
+      <p>{{ problem.prompt }}</p>
+      {% endif %}
+
+      {% if attempts %}
+      <h2>Attempts</h2>
+      <ol>
+        {% for attempt in attempts %}
+        <li>Try {{ attempt["try"] }}: {{ attempt["answer"] }}</li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+    </main>
+  </body>
+</html>
