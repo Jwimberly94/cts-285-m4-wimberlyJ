@@ -23,3 +23,4 @@ The routes and template are in this folder. The app deliberately reuses
 `dataman/logic.py` for practice rules and `dataman/store.py` for attempt state.
 Attempt and Memory Bank state is saved in `dataman_store.json` at the
 repository root. The Flask acceptance tests are in `tests/test_web.py`.
+Shared presentation styles are in `flask_app/static/style.css`.

@@ -9,6 +9,10 @@ def test_flask_practice_retries_reveals_and_refuses_a_third_answer():
     page = client.get("/")
     assert page.status_code == 200
     assert b"7 x 8" in page.data
+    assert b"/static/style.css" in page.data
+    stylesheet = client.get("/static/style.css")
+    assert stylesheet.status_code == 200
+    assert b".panel" in stylesheet.data
 
     with client.session_transaction() as browser_session:
         session_id = browser_session["practice_session_id"]

@@ -4,33 +4,49 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Practice</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   </head>
   <body>
-    <main>
-      <h1>Practice</h1>
-      <nav><a href="{{ url_for('show_bank') }}">Memory Bank</a></nav>
-      {% if message %}<p role="status">{{ message }}</p>{% endif %}
-      {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+    <main class="panel">
+      <header class="page-header">
+        <p class="eyebrow">DataMan · Number practice</p>
+        <h1>Practice</h1>
+        <nav class="site-nav"><a href="{{ url_for('show_bank') }}">Memory Bank <span aria-hidden="true">→</span></a></nav>
+      </header>
+      {% if message %}<p class="notice" role="status">{{ message }}</p>{% endif %}
+      {% if error %}<p class="notice notice-error" role="alert">{{ error }}</p>{% endif %}
 
       {% if not finished %}
-      <p>Try {{ next_try }}: {{ problem.prompt }}</p>
-      <form action="{{ url_for('submit_answer') }}" method="post">
-        <label for="answer">Your answer</label>
-        <input id="answer" name="answer" type="number" required>
-        <button type="submit">Check answer</button>
-      </form>
+      <section class="question-card" aria-labelledby="question">
+        <p class="eyebrow">Try {{ next_try }} of 2</p>
+        <h2 id="question">{{ problem.prompt }}</h2>
+        <form action="{{ url_for('submit_answer') }}" method="post">
+          <label for="answer">Your answer</label>
+          <div class="form-row">
+            <input id="answer" name="answer" type="number" required autofocus>
+            <button type="submit">Check answer</button>
+          </div>
+        </form>
+      </section>
       {% else %}
-      <p>{{ problem.prompt }}</p>
+      <section class="question-card">
+        <p class="eyebrow">Practice complete</p>
+        <h2>{{ problem.prompt }}</h2>
+      </section>
       {% endif %}
 
-      {% if attempts %}
-      <h2>Attempts</h2>
-      <ol>
-        {% for attempt in attempts %}
-        <li>Try {{ attempt["try"] }}: {{ attempt["answer"] }}</li>
-        {% endfor %}
-      </ol>
-      {% endif %}
+      <section class="history" aria-labelledby="history-heading">
+        <h2 id="history-heading">Your attempts</h2>
+        {% if attempts %}
+        <ol class="attempt-list">
+          {% for attempt in attempts %}
+          <li><span>Try {{ attempt["try"] }}</span><strong>{{ attempt["answer"] }}</strong></li>
+          {% endfor %}
+        </ol>
+        {% else %}
+        <p class="muted">Your answers will appear here.</p>
+        {% endif %}
+      </section>
     </main>
   </body>
 </html>

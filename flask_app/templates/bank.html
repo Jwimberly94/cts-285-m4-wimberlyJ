@@ -4,28 +4,39 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Memory Bank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   </head>
   <body>
-    <main>
-      <h1>Memory Bank</h1>
-      <nav><a href="{{ url_for('index') }}">Practice</a></nav>
-      {% if message %}<p role="status">{{ message }}</p>{% endif %}
-      {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+    <main class="panel">
+      <header class="page-header">
+        <p class="eyebrow">DataMan · Your study set</p>
+        <h1>Memory Bank</h1>
+        <nav class="site-nav"><a href="{{ url_for('index') }}">← Practice</a></nav>
+      </header>
+      {% if message %}<p class="notice" role="status">{{ message }}</p>{% endif %}
+      {% if error %}<p class="notice notice-error" role="alert">{{ error }}</p>{% endif %}
 
-      <p>Problems in set: {{ members|length }} / {{ max_set_size }}</p>
+      <section class="question-card">
+        <p class="eyebrow">Your collection</p>
+        <p class="bank-count">Problems in set: {{ members|length }} / {{ max_set_size }}</p>
+        <form action="{{ url_for('add_to_bank') }}" method="post">
+          <label for="problem_id">Add a problem by ID</label>
+          <div class="form-row">
+            <input id="problem_id" name="problem_id" type="text" placeholder="For example, P11" required>
+            <button type="submit">Add problem</button>
+          </div>
+        </form>
+      </section>
       {% if members %}
-      <ul>
+      <section class="history" aria-labelledby="collection-heading">
+        <h2 id="collection-heading">Saved problems</h2>
+        <ul class="problem-list">
         {% for problem_id in members %}
-        <li>{{ problem_id }}</li>
+        <li><span class="problem-mark" aria-hidden="true">✦</span>{{ problem_id }}</li>
         {% endfor %}
-      </ul>
+        </ul>
+      </section>
       {% endif %}
-
-      <form action="{{ url_for('add_to_bank') }}" method="post">
-        <label for="problem_id">Problem ID</label>
-        <input id="problem_id" name="problem_id" type="text" required>
-        <button type="submit">Add to set</button>
-      </form>
     </main>
   </body>
 </html>
