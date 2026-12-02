@@ -3,7 +3,7 @@
 ## Finding
 
 Moving the Module 4 two-try practice slice to Flask did not require moving its
-business rule into the web layer. `web.py` parses a submitted answer and
+business rule into the web layer. `flask_app/app.py` parses a submitted answer and
 translates `PracticeSession` outcomes into HTTP responses; the rules for
 retrying, revealing the answer, and finishing remain in
 `dataman/logic.py`. The store remains replaceable through `create_app(store)`.

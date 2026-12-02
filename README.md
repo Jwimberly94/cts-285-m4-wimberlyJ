@@ -28,9 +28,13 @@ python check.py 2         # after you push Segment 2
 
 ## Module 5: Flask practice slice
 
-Install the requirements and run `python web.py`. The Flask app binds to
+Install the requirements and run `python -m flask_app` from the repository
+root. The Flask app binds to
 `0.0.0.0:5000`, so Codespaces can forward port 5000. The `/` page starts a
 practice session; submitting an answer posts to `/answer`.
+
+The Flask interface is grouped in [`flask_app/`](./flask_app/); it reuses the
+business logic and store in `dataman/`.
 
 The migrated acceptance criterion is: after a wrong first answer, the learner
 gets one retry; a second wrong answer reveals the answer; no third answer is

@@ -1,5 +1,5 @@
 from dataman.store import MemoryStore
-from web import create_app
+from flask_app.app import create_app
 
 
 def test_flask_practice_retries_reveals_and_refuses_a_third_answer():
