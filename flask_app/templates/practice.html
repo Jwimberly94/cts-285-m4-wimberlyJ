@@ -8,6 +8,7 @@
   <body>
     <main>
       <h1>Practice</h1>
+      <nav><a href="{{ url_for('show_bank') }}">Memory Bank</a></nav>
       {% if message %}<p role="status">{{ message }}</p>{% endif %}
       {% if error %}<p role="alert">{{ error }}</p>{% endif %}
 

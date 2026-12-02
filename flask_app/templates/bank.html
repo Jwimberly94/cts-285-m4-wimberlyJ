@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Memory Bank</title>
+  </head>
+  <body>
+    <main>
+      <h1>Memory Bank</h1>
+      <nav><a href="{{ url_for('index') }}">Practice</a></nav>
+      {% if message %}<p role="status">{{ message }}</p>{% endif %}
+      {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+
+      <p>Problems in set: {{ members|length }} / {{ max_set_size }}</p>
+      {% if members %}
+      <ul>
+        {% for problem_id in members %}
+        <li>{{ problem_id }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      <form action="{{ url_for('add_to_bank') }}" method="post">
+        <label for="problem_id">Problem ID</label>
+        <input id="problem_id" name="problem_id" type="text" required>
+        <button type="submit">Add to set</button>
+      </form>
+    </main>
+  </body>
+</html>
