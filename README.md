@@ -36,6 +36,12 @@ practice session; submitting an answer posts to `/answer`.
 The Flask interface is grouped in [`flask_app/`](./flask_app/); it reuses the
 business logic and store in `dataman/`.
 
+The `/bank` page adds a problem ID to the browser's Memory Bank set. The
+existing `MemoryBank` rule enforces the 10-problem limit, and the JSON store
+persists membership. `tests/test_web.py` covers the 10th/11th boundary and
+rechecks the original practice flow. The extension decision and test evidence
+are recorded in [`docs/decisions/m5-bank-extension.md`](./docs/decisions/m5-bank-extension.md).
+
 The migrated acceptance criterion is: after a wrong first answer, the learner
 gets one retry; a second wrong answer reveals the answer; no third answer is
 recorded. `tests/test_web.py` exercises that complete request path, while the
